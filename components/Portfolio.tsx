@@ -10,12 +10,13 @@ import { writing } from "@/data/writing";
 import { spokenWord } from "@/data/spokenword";
 import { events } from "@/data/events";
 import { techProjects } from "@/data/projects";
+import WallBoard from "@/components/WallBoard";
 import type { BaseWorkItem } from "@/data/types";
 
 const navigation = [
   ["Work", "#work"], ["Photography", "#photography"], ["Design", "#design"],
   ["Technology", "#technology"], ["Writing", "#writing"], ["Spoken Word", "#spoken-word"],
-  ["About", "#about"], ["Contact", "#contact"],
+  ["About", "#about"], ["Wall", "#wall"], ["Contact", "#contact"],
 ] as const;
 
 function SectionHeading({ number, label, title, description }: { number: string; label: string; title: ReactNode; description?: string }) {
@@ -155,6 +156,8 @@ export default function Portfolio() {
     <section id="hosting" className="section bg-[#f8f7f2] text-[#151515]"><SectionHeading number="07" label="MC · HOSTING · PUBLIC SPEAKING" title={<>Hold the room.<br/><span className="serif gold">Connect the people.</span></>} description="Hosting and speaking experiences built around warmth, clarity, energy and a sense of shared purpose."/>
       {events.length ? <div className="grid md:grid-cols-2 gap-5">{events.map((item)=><WorkCard key={item.slug} item={item} kind={item.role}/>)}</div> : <EmptySection>New hosting and public-speaking highlights are being prepared. Check back soon for event stories and moments from the room.</EmptySection>}
     </section>
+
+    <WallBoard />
 
     <section id="contact" className="section bg-[#f7f4ed] text-[#151515]">
       <div className="grid md:grid-cols-[1fr_.8fr] gap-12 md:gap-24">
