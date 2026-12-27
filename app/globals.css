@@ -147,3 +147,11 @@ body{background:#050505}
 @media(max-width:950px){.wall-intro{grid-template-columns:1fr}.wall-compose{max-width:560px;width:100%;margin:0 auto}.wall-board{grid-template-columns:repeat(3,minmax(0,1fr))}.wall-private-wrap{grid-template-columns:1fr}.wall-private-aside{max-width:620px}}
 @media(max-width:620px){.wall-section{padding:76px 5vw}.wall-heading{margin-bottom:38px}.wall-tabs{width:100%;display:grid;grid-template-columns:1fr 1fr}.wall-tabs button{padding:13px 8px;font-size:12px}.wall-board{grid-template-columns:repeat(2,minmax(0,1fr));border-width:8px;padding:19px 14px;gap:18px 12px}.wall-note{min-height:132px;max-height:155px;padding:25px 12px 12px}.wall-note-text{font-size:14px}.wall-private-card{border-radius:15px;padding:24px 20px}}
 @media(prefers-reduced-motion:reduce){.wall-note,.wall-submit,.wall-color,.wall-tabs button,.wall-private-form button{transition:none}}
+
+
+/* Keep the existing social links and footer after consolidating the contact form into the wall toggle. */
+#contact{display:block!important;padding-top:34px!important}
+#contact>.grid>div:first-child{display:none!important}
+#contact>.grid{display:block!important}
+#contact>.grid>div:last-child{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 28px}
+@media(max-width:700px){#contact>.grid>div:last-child{grid-template-columns:repeat(2,minmax(0,1fr))}}
