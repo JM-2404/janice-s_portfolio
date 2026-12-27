@@ -50,7 +50,6 @@ export default function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [identityIndex, setIdentityIndex] = useState(0);
   const [photoFilter, setPhotoFilter] = useState("All");
-  const [photoPreviewSlug, setPhotoPreviewSlug] = useState(photography[0]?.slug ?? "");
   const [substackArticles, setSubstackArticles] = useState<{slug:string;title:string;description:string;url:string;date?:string}[]>([]);
   const [substackState, setSubstackState] = useState<"loading"|"ready"|"empty">("loading");
   const [contactStatus, setContactStatus] = useState<"idle"|"sending"|"sent"|"error">("idle");
