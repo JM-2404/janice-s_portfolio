@@ -276,3 +276,11 @@ header.fixed .nav-links{gap:clamp(9px,1.15vw,17px)}
 #contact{scroll-margin-top:95px}
 @media(max-width:900px){.photo-editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}}
 @media(max-width:560px){.photo-editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.photo-editorial-image{aspect-ratio:3/4}.photo-editorial-item h3{font-size:16px}.wall-section-index{margin-bottom:18px}}
+
+
+/* Thumbnail layer for spoken-word editorial rows */
+#spoken-word article{isolation:isolate;overflow:hidden}
+#spoken-word article .spoken-thumb{grid-column:1;grid-row:1;position:relative;z-index:0;width:100%;height:145px;display:block;object-fit:cover;opacity:.94;border-radius:2px}
+#spoken-word article>div.relative{position:relative;z-index:1}
+#spoken-word article>.absolute,#spoken-word article>.grain{display:none}
+@media(max-width:700px){#spoken-word article .spoken-thumb{grid-column:1;grid-row:1;height:190px}}
