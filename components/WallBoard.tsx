@@ -77,7 +77,7 @@ export default function WallBoard() {
   }
 
   return <section id="wall" className="wall-section relative overflow-hidden">
-    <div className="wall-heading">
+    <div className="wall-heading">\n      <div className="wall-section-index mono">09 / 10 · COMMUNITY & CONTACT</div>
       <span className="mono wall-kicker">YOUR VOICE, AMPLIFIED</span>
       <h2 className="wall-main-title">Share your <em>thoughts.</em></h2>
       <p>No names, no logins. Stick a note on the wall for everyone to see, or send a private message directly to me.</p>
