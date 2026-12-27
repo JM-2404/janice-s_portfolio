@@ -71,8 +71,8 @@ export default function Portfolio() {
     return () => { active = false; };
   }, []);
 
-  const categoryItems = photography.filter((item) => item.subcategory === photoFilter);
-  const previewPhoto = photography.find((item) => item.slug === photoPreviewSlug) ?? categoryItems[0] ?? photography[0];
+  const photoCategories = ["All", ...Array.from(new Set(photography.map((item) => item.subcategory)))];
+  const categoryItems = photoFilter === "All" ? photography : photography.filter((item) => item.subcategory === photoFilter);
 
   return <main className="site-wrap">
     <header className="fixed z-50 top-4 left-1/2 -translate-x-1/2 w-[94%] max-w-[1320px] px-4 md:px-6 py-3 flex items-center justify-between gap-4 rounded-full bg-black/70 backdrop-blur-xl border border-white/15 shadow-2xl">
@@ -100,17 +100,28 @@ export default function Portfolio() {
 
     <section id="work" className="section bg-black"><SectionHeading number="02" label="SELECTED WORK" title={<>A life in<br/><span className="serif gold">many mediums.</span></>} description="Explore the different ways I turn ideas, stories and curiosity into work."/><div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-16">{[{label:"Photography",href:"#photography"},{label:"Design",href:"#design"},{label:"Technology",href:"#technology"},{label:"Writing",href:"#writing"},{label:"Spoken Word",href:"#spoken-word"},{label:"Public Speaking",href:"#hosting"}].map((item)=><a key={item.label} href={item.href} className="project-card p-6 md:p-8 flex items-center justify-between group"><span className="display text-2xl">{item.label}</span><ArrowUpRight size={18} className="gold transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"/></a>)}</div></section>
 
-    <section id="photography" className="section bg-black"><SectionHeading number="03" label={profile.photographyBrand} title={<>A moment, kept<br/><span className="serif gold">with intention.</span></>} description="Selected portraits, events and visual experiments from behind the lens."/>
-      <div className="flex flex-wrap gap-2 mb-7" aria-label="Filter photography">
-        {["All",...photoCategories].map((category)=><button key={category} type="button" aria-pressed={photoFilter===category} onClick={()=>setPhotoFilter(category)} className={`filter-pill ${photoFilter===category?"active":""}`}>{category}</button>)}
+    <section id="photography" className="section bg-black ezer-photo-section">
+      <div className="photo-layout">
+        <aside className="photo-sidebar">
+          <div className="mono gold mb-5">03 / VISUAL ARCHIVE</div>
+          <h2 className="display photo-title">Stills<span className="serif gold">.</span></h2>
+          <p className="muted photo-intro">A collection of moments, people and places seen through my lens.</p>
+          <div className="photo-filters" aria-label="Filter photography">
+            {photoCategories.map((category) => <button key={category} type="button" aria-pressed={photoFilter===category} onClick={() => setPhotoFilter(category)} className={`photo-filter ${photoFilter===category ? "active" : ""}`}>{category}</button>)}
+          </div>
+          <div className="photo-sidebar-bottom">
+            <a href={profile.links.vsco} target="_blank" rel="noreferrer" className="outline-button">Explore VSCO <ArrowUpRight size={14}/></a>
+            <a href={profile.links.pixieset} target="_blank" rel="noreferrer" className="outline-button">Full gallery <ArrowUpRight size={14}/></a>
+          </div>
+        </aside>
+        <div className="photo-gallery" aria-live="polite">
+          {categoryItems.map((item,index)=><a key={item.slug} href={item.galleryLink} target="_blank" rel="noreferrer" className="photo-tile group">
+            <div className="photo-tile-image"><img src={item.coverImage} alt={item.title} loading="lazy"/></div>
+            <div className="photo-tile-caption"><span className="mono">{item.subcategory}</span><span className="mono">{String(index+1).padStart(2,"0")}</span></div>
+          </a>)}
+          {!categoryItems.length && <p className="muted">More photographs will be added to this collection soon.</p>}
+        </div>
       </div>
-      <div className="photo-editorial-grid">
-        {categoryItems.map((item,index)=><a key={item.slug} href={item.galleryLink} target="_blank" rel="noreferrer" className="photo-editorial-item group">
-          <div className="photo-editorial-image"><img src={item.coverImage} alt={item.title} loading="lazy"/></div>
-          <div className="flex items-center justify-between gap-3 pt-3"><div><p className="mono muted">{item.subcategory} · {String(index+1).padStart(2,"0")}</p><h3 className="display text-xl mt-1">{item.title}</h3></div><ArrowUpRight size={16} className="gold shrink-0"/></div>
-        </a>)}
-      </div>
-      <div className="mt-8 flex flex-wrap gap-3"><a href={profile.links.pixieset} target="_blank" rel="noreferrer" className="outline-button">View Full Gallery on Pixieset <ArrowUpRight size={14}/></a><a href={profile.links.vsco} target="_blank" rel="noreferrer" className="outline-button">View on VSCO <ArrowUpRight size={14}/></a></div>
     </section>
 
     <section id="design" className="section bg-[#f8f7f2] text-[#151515]"><SectionHeading number="04" label="DESIGN & ART DIRECTION" title={<>Make it mean<br/><span className="serif gold">something.</span></>} description="Case studies that document the brief, the decisions, the tools and the final result."/>
@@ -132,13 +143,29 @@ export default function Portfolio() {
       <a href={profile.links.substack} target="_blank" rel="noreferrer" className="outline-button mt-8">Visit Potter’s Piece on Substack <ArrowUpRight size={14}/></a>
     </section>
 
-    <section id="spoken-word" className="section bg-[#151515]"><SectionHeading number="07" label={profile.spokenWordBrand} title={<>Words crafted to<br/><span className="serif gold">move something.</span></>} description={profile.spokenWordSubtitle}/>
-      {spokenWord.length ? <div className="grid gap-8">{spokenWord.map((item,index)=><article key={item.slug} className="relative isolate overflow-hidden min-h-[420px] md:min-h-[500px] flex items-end bg-[#0b0b0e] border border-white/10">
-        {item.coverImage&&<img src={item.coverImage} alt="" aria-hidden="true" className="spoken-thumb w-full h-full object-cover"/>}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/95 via-black/65 to-black/20"/>
-        <div className="grain"/>
-        <div className="relative z-10 max-w-4xl p-7 md:p-12 lg:p-16"><p className="mono gold mb-5">SPOKEN WORD / 0{index+1}</p><blockquote className="serif text-3xl md:text-5xl lg:text-6xl leading-[1.12] text-white max-w-4xl">“{item.excerpt}”</blockquote><h3 className="display text-3xl md:text-4xl mt-7">{item.title}</h3><p className="muted mt-3 max-w-2xl leading-7">{item.description}</p><div className="flex flex-wrap gap-3 mt-7"><a href={`/work/${item.slug}`} className="outline-button">Explore the piece <ArrowUpRight size={14}/></a>{item.performanceLink&&<a href={item.performanceLink} target="_blank" rel="noreferrer" className="outline-button">Performance link <ArrowUpRight size={14}/></a>}{item.videoUrl&&<a href={item.videoUrl} target="_blank" rel="noreferrer" className="outline-button">Watch video <ArrowUpRight size={14}/></a>}{item.youtubeLink&&<a href={item.youtubeLink} target="_blank" rel="noreferrer" className="outline-button">YouTube <ArrowUpRight size={14}/></a>}{item.instagramLink&&<a href={item.instagramLink} target="_blank" rel="noreferrer" className="outline-button">Instagram <ArrowUpRight size={14}/></a>}</div>
-      </div></article>)}</div> : <EmptySection>Explore the spoken-word collection soon.</EmptySection>}
+    <section id="spoken-word" className="section bg-[#151515] ezer-spoken-section">
+      <div className="spoken-heading">
+        <div><span className="mono gold">07 / PERFORMANCE ARCHIVE</span><h2 className="display spoken-title">Spoken Word</h2></div>
+        <p className="muted">{profile.spokenWordSubtitle || "Poetry, performance and stories written to be heard."}</p>
+      </div>
+      {spokenWord.length ? <div className="spoken-list">{spokenWord.map((item,index)=><article key={item.slug} className="spoken-row">
+        <span className="spoken-number mono">{String(index+1).padStart(2,"0")}</span>
+        <div className="spoken-copy">
+          <div className="spoken-title-line"><h3 className="display">{item.title}</h3><span className="spoken-status mono">SPOKEN WORD</span></div>
+          <p className="spoken-description">{item.description}</p>
+          <p className="spoken-meta mono">{item.performanceDescription}</p>
+          <div className="spoken-links">
+            <a href={`/work/${item.slug}`} className="spoken-link">Explore piece <ArrowUpRight size={13}/></a>
+            {item.performanceLink && <a href={item.performanceLink} target="_blank" rel="noreferrer" className="spoken-link">Performance <ArrowUpRight size={13}/></a>}
+            {item.videoUrl && <a href={item.videoUrl} target="_blank" rel="noreferrer" className="spoken-link">Watch video <ArrowUpRight size={13}/></a>}
+            {item.youtubeLink && <a href={item.youtubeLink} target="_blank" rel="noreferrer" className="spoken-link">YouTube <ArrowUpRight size={13}/></a>}
+            {item.instagramLink && <a href={item.instagramLink} target="_blank" rel="noreferrer" className="spoken-link">Instagram <ArrowUpRight size={13}/></a>}
+          </div>
+        </div>
+        <a href={`/work/${item.slug}`} className="spoken-thumb-link" aria-label={`View ${item.title}`}>
+          {item.coverImage ? <img src={item.coverImage} alt="" loading="lazy"/> : <span className="spoken-thumb-placeholder mono">EZER / WORDS</span>}
+        </a>
+      </article>)}</div> : <EmptySection>Spoken-word performances will appear here as they are added to the collection.</EmptySection>}
     </section>
 
     <section id="hosting" className="section bg-[#f8f7f2] text-[#151515]"><SectionHeading number="08" label="MC · HOSTING · PUBLIC SPEAKING" title={<>Hold the room.<br/><span className="serif gold">Connect the people.</span></>} description="Hosting and speaking experiences built around warmth, clarity, energy and a sense of shared purpose."/>
