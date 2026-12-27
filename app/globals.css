@@ -350,3 +350,13 @@ header.fixed .nav-links{gap:clamp(9px,1.15vw,17px)}
  .spoken-thumb-link{grid-column:2;grid-row:2;justify-self:start;width:min(100%,230px);aspect-ratio:16/9;margin-top:2px}
  .spoken-title-line h3{font-size:24px}
 }
+
+
+/* Override legacy spoken-word card rules for the new numbered row markup. */
+#spoken-word .spoken-list{display:block;grid-template-columns:none;gap:0}
+#spoken-word .spoken-row{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(125px,190px);align-items:center;min-height:0;padding:23px 0;border:0;border-bottom:1px solid rgba(20,20,18,.18);background:transparent;overflow:visible}
+#spoken-word .spoken-row .spoken-thumb-link{position:relative;grid-column:3;grid-row:1;justify-self:end;z-index:1}
+#spoken-word .spoken-row .spoken-copy{grid-column:2;grid-row:1;padding:0;max-width:none}
+#spoken-word .spoken-row .spoken-number{grid-column:1;grid-row:1}
+@media(max-width:900px){#spoken-word .spoken-row{grid-template-columns:28px minmax(0,1fr) 145px}}
+@media(max-width:650px){#spoken-word .spoken-row{grid-template-columns:23px minmax(0,1fr)}#spoken-word .spoken-row .spoken-thumb-link{grid-column:2;grid-row:2;justify-self:start}}
