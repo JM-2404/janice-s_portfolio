@@ -16,7 +16,7 @@ import type { BaseWorkItem } from "@/data/types";
 const navigation = [
   ["Work", "#work"], ["Photography", "#photography"], ["Design", "#design"],
   ["Technology", "#technology"], ["Writing", "#writing"], ["Spoken Word", "#spoken-word"],
-  ["About", "#about"], ["Wall", "#wall"], ["Contact", "#contact"],
+  ["Hosting", "#hosting"], ["About", "#about"], ["Contact", "#wall"],
 ] as const;
 
 function SectionHeading({ number, label, title, description }: { number: string; label: string; title: ReactNode; description?: string }) {
@@ -49,7 +49,7 @@ function EmptySection({ children, href, label }: { children: ReactNode; href?: s
 export default function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [identityIndex, setIdentityIndex] = useState(0);
-  const [photoFilter, setPhotoFilter] = useState("Portraits");
+  const [photoFilter, setPhotoFilter] = useState("All");
   const [photoPreviewSlug, setPhotoPreviewSlug] = useState(photography[0]?.slug ?? "");
   const [substackArticles, setSubstackArticles] = useState<{slug:string;title:string;description:string;url:string;date?:string}[]>([]);
   const [substackState, setSubstackState] = useState<"loading"|"ready"|"empty">("loading");
@@ -101,26 +101,14 @@ export default function Portfolio() {
     <section id="work" className="section bg-black"><SectionHeading number="02" label="SELECTED WORK" title={<>A life in<br/><span className="serif gold">many mediums.</span></>} description="Explore the different ways I turn ideas, stories and curiosity into work."/><div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-16">{[{label:"Photography",href:"#photography"},{label:"Design",href:"#design"},{label:"Technology",href:"#technology"},{label:"Writing",href:"#writing"},{label:"Spoken Word",href:"#spoken-word"},{label:"Public Speaking",href:"#hosting"}].map((item)=><a key={item.label} href={item.href} className="project-card p-6 md:p-8 flex items-center justify-between group"><span className="display text-2xl">{item.label}</span><ArrowUpRight size={18} className="gold transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"/></a>)}</div></section>
 
     <section id="photography" className="section bg-black"><SectionHeading number="03" label={profile.photographyBrand} title={<>A moment, kept<br/><span className="serif gold">with intention.</span></>} description="Selected portraits, events and visual experiments from behind the lens."/>
-      <div className="grid lg:grid-cols-[.7fr_1.3fr] gap-10 lg:gap-16 items-start">
-        <div className="flex flex-col border-t border-white/15">
-          {["Portraits","Events","Nature","Creative Concepts"].map((category,index)=>{
-            const items=photography.filter((item)=>item.subcategory===category);
-            const active=photoFilter===category;
-            return <button key={category} type="button" onMouseEnter={()=>{setPhotoFilter(category);if(items[0])setPhotoPreviewSlug(items[0].slug)}} onFocus={()=>{setPhotoFilter(category);if(items[0])setPhotoPreviewSlug(items[0].slug)}} onClick={()=>{setPhotoFilter(category);if(items[0])setPhotoPreviewSlug(items[0].slug)}} className={`group flex items-center justify-between gap-4 py-5 text-left border-b border-white/15 transition-colors ${active?"text-[#c6a86b]":"text-white/80 hover:text-[#c6a86b]"}`}>
-              <span><span className="mono muted mr-4">0{index+1}</span><span className="display text-2xl md:text-3xl">{category}</span></span><ArrowUpRight size={18} className="shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"/>
-            </button>;
-          })}
-          <a href={profile.links.vsco} target="_blank" rel="noreferrer" className="outline-button mt-7 w-fit">Explore the full VSCO archive <ArrowUpRight size={14}/></a>
-        </div>
-        <div className="min-w-0">
-          {previewPhoto ? <a href={previewPhoto.galleryLink} target="_blank" rel="noreferrer" className="group block relative overflow-hidden bg-[#101010]">
-            <div className="aspect-[4/3] overflow-hidden"><img key={previewPhoto.coverImage} src={previewPhoto.coverImage} alt={previewPhoto.title} className="w-full h-full object-cover transition duration-700 group-hover:scale-[1.035]" loading="lazy"/></div>
-            <div className="absolute inset-x-0 bottom-0 p-5 md:p-7 bg-gradient-to-t from-black/90 via-black/35 to-transparent flex items-end justify-between gap-4">
-              <div><p className="mono gold mb-2">{previewPhoto.subcategory}</p><h3 className="display text-3xl md:text-5xl">{previewPhoto.title}</h3></div><ArrowUpRight size={20}/>
-            </div>
-          </a> : <div className="aspect-[4/3] bg-white/5 flex flex-col justify-end p-6"><p className="mono gold">Selected collections</p><p className="display text-3xl mt-3">Photographs coming into focus.</p></div>}
-          <p className="muted text-sm leading-6 mt-4">{previewPhoto?.description ?? "Explore selected photographs through the VSCO archive."}</p>
-        </div>
+      <div className="flex flex-wrap gap-2 mb-7" aria-label="Filter photography">
+        {["All",...photoCategories].map((category)=><button key={category} type="button" aria-pressed={photoFilter===category} onClick={()=>setPhotoFilter(category)} className={`filter-pill ${photoFilter===category?"active":""}`}>{category}</button>)}
+      </div>
+      <div className="photo-editorial-grid">
+        {categoryItems.map((item,index)=><a key={item.slug} href={item.galleryLink} target="_blank" rel="noreferrer" className="photo-editorial-item group">
+          <div className="photo-editorial-image"><img src={item.coverImage} alt={item.title} loading="lazy"/></div>
+          <div className="flex items-center justify-between gap-3 pt-3"><div><p className="mono muted">{item.subcategory} · {String(index+1).padStart(2,"0")}</p><h3 className="display text-xl mt-1">{item.title}</h3></div><ArrowUpRight size={16} className="gold shrink-0"/></div>
+        </a>)}
       </div>
       <div className="mt-8 flex flex-wrap gap-3"><a href={profile.links.pixieset} target="_blank" rel="noreferrer" className="outline-button">View Full Gallery on Pixieset <ArrowUpRight size={14}/></a><a href={profile.links.vsco} target="_blank" rel="noreferrer" className="outline-button">View on VSCO <ArrowUpRight size={14}/></a></div>
     </section>
